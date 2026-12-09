@@ -141,19 +141,26 @@ local function strings(paths)
 end
 
 -- The screen plays `lang`: everything it deals comes from that language's
--- content, and some of it is not in the other language's.
+-- content, and some of it is not in the other language's. About 100 cards
+-- are the same in both (Who am I? names: "Marie Curie"), so a card made only
+-- of those proves nothing: the next cards are drawn until one does (the
+-- spec failed about 1 run in 12 on the first card alone).
 local function dealsIn(screen, lang)
     if screen.lang ~= lang then return false end
     local mine = strings(CONTENT[lang])
     local other = strings(CONTENT[lang == "fr" and "en" or "fr"])
-    local items = dealt(screen)
-    assert.is_true(#items > 0, "nothing dealt")
-    local own = false
-    for _i, s in ipairs(items) do
-        if not mine[s] then return false end
-        if not other[s] then own = true end
+    for _draw = 1, 50 do
+        local items = dealt(screen)
+        assert.is_true(#items > 0, "nothing dealt")
+        local own = false
+        for _i, s in ipairs(items) do
+            if not mine[s] then return false end
+            if not other[s] then own = true end
+        end
+        if own then return true end
+        if not screen.deck:next() then return false end
     end
-    return own
+    return false
 end
 
 local function open(store)
