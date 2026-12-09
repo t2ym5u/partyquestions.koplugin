@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.16] - 2026-12-09
+
+### Changed
+- Picks up game-common 1.25.0: board zoom with clue bands on every side,
+  board refreshes through the screen.
+- Cards no longer name characters, films, series, games or brands still
+  under copyright or trademark (superheroes, Disney/Pixar, Star Wars, Harry
+  Potter, Tolkien, Roald Dahl and Dr. Seuss books, Astérix, Tintin, Lucky
+  Luke, Smurfs, Peanuts, Muppets, James Bond, Mr Bean, Le Petit Prince, TV
+  game shows, video-game characters...) nor Guy Fawkes, in English and
+  French. About 530 cards were rewritten around fairy tales, myths,
+  public-domain books and historical figures; French "Guess who" drops 47
+  names that had no fitting replacement (307 to 260 cards). Seeded and daily
+  picks may differ from before.
+
 ## [1.0.15] - 2026-12-09
 
 ### Changed
